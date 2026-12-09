@@ -73,10 +73,13 @@ describe("actual desktop minimatch consumers", () => {
     )
   })
 
-  it("keeps legacy ASAR's callable minimatch API", () => {
-    const minimatch = asarRequire("minimatch")
+  it("retains ASAR's named minimatch and glob v14 APIs", () => {
+    const { minimatch } = asarRequire("minimatch")
+    const { globSync } = asarRequire("glob")
     expect(typeof minimatch).toBe("function")
+    expect(typeof globSync).toBe("function")
     expect(minimatch("src/main.js", "**/*.js")).toBe(true)
+    expect(minimatch("src/main.js", "**/*.ts")).toBe(false)
   })
 
   it("bounds repeated globparts preprocessing in the actual patched consumer", () => {

@@ -97,16 +97,18 @@
   },
   "pnpm": {
     "overrides": {
-      "@electron/universal>minimatch": "11.0.1",
+      "@electron/asar": "4.3.4",
+      "@electron/universal>minimatch": "11.0.12",
       "@mintlify/cli>zod": "4.6.6",
-      "@mintlify/scraping>fast-xml-parser": "5.12.0",
+      "@mintlify/common>sucrase": "3.35.1",
+      "@mintlify/scraping>fast-xml-parser": "5.12.1",
       "@mintlify/scraping>zod": "4.6.6",
       "@mintlify/validation>zod": "4.6.6",
       "@mintlify/validation>zod-to-json-schema": "3.25.2",
       "@puppeteer/browsers>extract-zip": "npm:@electron-internal/extract-zip@1.0.5",
       "@xmldom/xmldom@<0.8.15": "0.8.15",
       "adm-zip@<0.6.1": "0.6.1",
-      "app-builder-lib>minimatch": "11.0.1",
+      "app-builder-lib>minimatch": "11.0.12",
       "axios": "1.20.0",
       "body-parser": "1.20.9",
       "brace-expansion@1": "1.1.21",
@@ -114,11 +116,13 @@
       "brace-expansion@5": "5.0.12",
       "chromium-bidi>zod": "4.6.6",
       "cookie": "0.7.2",
-      "engine.io@6": "6.6.10",
+      "cross-spawn@7": "7.1.2",
+      "engine.io@6": "6.6.13",
       "express": "4.21.2",
       "fast-uri@3": "3.1.9",
       "follow-redirects": "1.16.2",
       "get-uri>basic-ftp": "6.2.6",
+      "glob": "14.0.9",
       "ip-address@10": "10.7.4",
       "js-yaml": "4.3.2",
       "lodash": "4.18.1",
@@ -132,9 +136,10 @@
       "send": "0.19.0",
       "serve-static": "1.16.2",
       "sharp@<0.35.5": "0.35.5",
-      "tar": "7.5.21",
+      "tar": "8.1.5",
       "undici@6": "6.29.1",
-      "undici@7": "7.30.1"
+      "undici@7": "7.30.1",
+      "ws@8": "8.23.1"
     },
     "onlyBuiltDependencies": [
       "electron",
@@ -149,7 +154,8 @@
       "@mintlify/link-rot@3.0.1266": "patches/@mintlify__link-rot@3.0.1266.patch",
       "@mintlify/prebuild@1.0.1220": "patches/@mintlify__prebuild@1.0.1220.patch",
       "chromium-bidi@2.1.2": "patches/chromium-bidi@2.1.2.patch",
-      "playwright-core@1.65.1": "patches/playwright-core@1.65.1.patch"
+      "playwright-core@1.65.1": "patches/playwright-core@1.65.1.patch",
+      "rimraf@2.6.3": "patches/rimraf@2.6.3.patch"
     }
   }
 }
