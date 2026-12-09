@@ -1,0 +1,18 @@
+diff --git a/rimraf.js b/rimraf.js
+--- a/rimraf.js
++++ b/rimraf.js
+@@ -69,2 +69,4 @@ function rimraf (p, options, cb) {
+-    glob(p, options.glob, afterGlob)
++    var globFn = typeof glob === "function" ? glob : glob.glob
++    var result = globFn(p, options.glob, afterGlob)
++    if (result && typeof result.then === "function") result.then(function (files) { afterGlob(null, files) }, afterGlob)
+   })
+@@ -277,6 +279,7 @@ function rimrafSync (p, options) {
+       options.lstatSync(p)
+       results = [p]
+     } catch (er) {
+-      results = glob.sync(p, options.glob)
++      var syncFn = typeof glob.sync === "function" ? glob.sync : glob.globSync
++      results = syncFn(p, options.glob)
+     }
+   }
